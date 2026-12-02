@@ -1,0 +1,8 @@
+/node_modules
+/vendor
+.env
+.env.backup
+.phpunit.result.cache
+/public/build
+/public/hot
+/storage/*.key
