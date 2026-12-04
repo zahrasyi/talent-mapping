@@ -82,50 +82,409 @@
             }
         }
 
-        /* Kartu Petunjuk Pengisian Gaya 16Personalities */
-        .tips-card {
-            border-radius: 18px;
-            border: 1px solid #e2e8f0;
-            border-top-width: 4px;
-            padding: 22px;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .tips-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.12);
-        }
-        .tips-card-blue {
-            border-top-color: #2563eb;
-            background: linear-gradient(180deg, #eff6ff 0%, #ffffff 58%);
-        }
-        .tips-card-green {
-            border-top-color: #059669;
-            background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 58%);
-        }
-        .tips-card-purple {
-            border-top-color: #7c3aed;
-            background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 58%);
+        /* ================= KARTU PETUNJUK PENGISIAN 3D GLOSSY & KARAKTER SETENGAH BADAN ================= */
+        .tips-grid-3d {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            perspective: 1100px;
         }
 
-        /* Kartu Urutan Pengisian 5 Langkah */
-        .step-flow-card {
+        @media (max-width: 1024px) {
+            .tips-grid-3d {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .tips-grid-3d {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tips-card {
+            border-radius: 22px;
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-top-width: 4px;
+            padding: 22px;
+            min-height: 235px;
+            position: relative;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transform-style: preserve-3d;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+            box-shadow:
+                0 12px 28px -10px rgba(15, 23, 42, 0.08),
+                inset 0 2px 3px rgba(255, 255, 255, 1),
+                inset 0 -4px 10px rgba(15, 23, 42, 0.03);
+        }
+
+        .tips-card-blue {
+            border-top-color: #2563eb;
+            background: linear-gradient(145deg, #dbeafe 0%, #eff6ff 48%, #ffffff 100%);
+        }
+        .tips-card-green {
+            border-top-color: #059669;
+            background: linear-gradient(145deg, #d1fae5 0%, #ecfdf5 48%, #ffffff 100%);
+        }
+        .tips-card-purple {
+            border-top-color: #7c3aed;
+            background: linear-gradient(145deg, #ede9fe 0%, #f5f3ff 48%, #ffffff 100%);
+        }
+
+        .tips-card-blue:hover {
+            box-shadow: 0 22px 40px -12px rgba(37, 99, 235, 0.2), inset 0 2px 4px #ffffff;
+        }
+        .tips-card-green:hover {
+            box-shadow: 0 22px 40px -12px rgba(5, 150, 105, 0.2), inset 0 2px 4px #ffffff;
+        }
+        .tips-card-purple:hover {
+            box-shadow: 0 22px 40px -12px rgba(124, 58, 237, 0.2), inset 0 2px 4px #ffffff;
+        }
+
+        /* Pantulan Cahaya Glossy Mengikuti Kursor */
+        .tip-gloss {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(
+                circle at var(--gx, 50%) var(--gy, 20%),
+                rgba(255, 255, 255, 0.85) 0%,
+                rgba(255, 255, 255, 0.24) 40%,
+                transparent 72%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 4;
+        }
+        .tips-card:hover .tip-gloss {
+            opacity: 1;
+        }
+
+        /* Kilau Kaca Diagonal (Glass Sweep) */
+        .tips-card::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.58) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(25deg);
+            transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            z-index: 3;
+        }
+        .tips-card:hover::after {
+            left: 135%;
+        }
+
+        /* Lingkaran Cahaya Halus di Belakang Karakter */
+        .tip-char-glow {
+            position: absolute;
+            right: -18px;
+            bottom: -18px;
+            width: 185px;
+            height: 185px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.65);
+            filter: blur(10px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Area Teks Kiri (~56% Lebar Card) */
+        .tip-content-3d {
+            position: relative;
+            z-index: 2;
+            max-width: 56%;
+            transform: translateZ(20px);
+        }
+
+        .tip-badge-3d {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+        }
+
+        /* Area Karakter Kanan (Hampir Setengah Card + Zoom Setengah Badan) */
+        .tip-char-stage {
+            position: absolute;
+            right: -6px;
+            bottom: 0;
+            width: 47%;
+            height: 96%;
+            pointer-events: none;
+            select: none;
+            overflow: hidden;
+            z-index: 2;
+            transform: translateZ(26px);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 18%, #000 36%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 18%, #000 36%);
+        }
+
+        .tips-card:hover .tip-char-stage {
+            transform: translateZ(38px) scale(1.06) translateY(-4px);
+        }
+
+        /* Zoom Tinggi 164% dari Atas agar Karakter Full-Body Otomatis Terbingkai Setengah Badan */
+        .tip-char-img {
+            width: 100%;
+            height: 164%;
+            object-fit: contain;
+            object-position: top center;
+            mix-blend-mode: multiply;
+            filter: contrast(1.03) drop-shadow(-6px 10px 14px rgba(15, 23, 42, 0.12));
+        }
+
+        @media (max-width: 480px) {
+            .tip-content-3d {
+                max-width: 58%;
+            }
+            .tip-char-stage {
+                width: 44%;
+            }
+        }
+
+        @media (hover: none) {
+            .tips-card:active {
+                transform: scale(0.985);
+            }
+        }
+
+        /* Tombol Cek History Pojok Kanan */
+        .history-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background-color: #eff6ff;
+            border: 1px solid #dbeafe;
+            font-size: 13px;
+            font-weight: 700;
+            color: #2563eb;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-left: auto;
+            transition: all 0.2s ease;
+        }
+        .timeline-section-header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 24px;
+        }
+
+        .timeline-section-title-wrap {
+            grid-column: 2;
+            text-align: center;
+        }
+
+        .timeline-section-header .history-link-btn {
+            grid-column: 3;
+            justify-self: end;
+            margin-left: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .timeline-section-header {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .timeline-section-header .history-link-btn {
+                margin-left: 0;
+                margin-top: 4px;
+            }
+        }
+        .history-link-btn:hover {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        /* ================= PROGRESS TIMELINE URUTAN PENGISIAN ================= */
+        .timeline-list {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding-left: 52px;
+        }
+
+        /* Garis Vertikal Penghubung */
+        .timeline-track {
+            position: absolute;
+            left: 17px;
+            top: 28px;
+            bottom: 28px;
+            width: 3px;
+            background-color: #e2e8f0;
+            border-radius: 9999px;
+            overflow: hidden;
+            z-index: 1;
+            transition: filter 0.32s ease, opacity 0.32s ease;
+        }
+
+        .timeline-progress-fill {
+            width: 100%;
+            height: 0px;
+            background: linear-gradient(180deg, #2563eb 0%, #3b82f6 100%);
+            border-radius: 9999px;
+            transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Baris Item Timeline */
+        .timeline-item {
+            position: relative;
+            z-index: 2;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Lingkaran Nomor pada Garis Timeline (Tetap Solid / Tidak Tembus Pandang) */
+        .timeline-node {
+            position: absolute;
+            left: -52px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            background-color: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Status Node Aktif / Selesai / Hover */
+        .timeline-item.is-completed .timeline-node {
+            background-color: #dbeafe;
+            border-color: #2563eb;
+            color: #1d4ed8;
+        }
+
+        .timeline-item.is-active .timeline-node,
+        .timeline-item.is-hovered .timeline-node {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.16);
+        }
+
+        /* Efek Fokus Hover: Kartu, Node & Garis Lain Ikut Blur Tanpa Tembus Pandang */
+        .timeline-list.has-hovered .timeline-track {
+            filter: blur(2.5px);
+            opacity: 0.35;
+        }
+
+        .timeline-list.has-hovered .timeline-item:not(.is-hovered) .timeline-node {
+            filter: blur(2px);
+            background-color: #f8fafc;
+            border-color: #e2e8f0;
+            color: #94a3b8;
+        }
+
+        .timeline-list.has-hovered .timeline-item:not(.is-hovered) .step-flow-card {
+            filter: blur(2.5px);
+            opacity: 0.48;
+            transform: scale(0.992);
+        }
+
+        .timeline-list .timeline-item.is-hovered {
+            transform: translateX(6px);
+        }
+
+        /* Kartu Konten Horizontal di Samping Timeline */
+        .step-flow-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
             background-color: #ffffff;
             border: 1.5px solid #e2e8f0;
             border-radius: 16px;
-            padding: 18px;
-            text-decoration: none;
-            transition: all 0.22s ease;
+            padding: 18px 22px;
+            cursor: pointer;
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .step-flow-card:hover {
+
+        .timeline-item.is-active .step-flow-card {
+            border-color: #93c5fd;
+            background-color: #f8fbff;
+            box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.18);
+        }
+
+        .timeline-item.is-hovered .step-flow-card {
             border-color: #3b82f6;
-            background-color: #f8fafc;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.16);
+            background-color: #f8fbff;
+            box-shadow: 0 14px 28px -10px rgba(37, 99, 235, 0.22);
+        }
+
+        .step-flow-info {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .step-flow-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .step-flow-action:hover {
+            transform: translateX(2px);
+        }
+
+        @media (max-width: 640px) {
+            .timeline-list {
+                padding-left: 42px;
+            }
+            .timeline-track {
+                left: 14px;
+            }
+            .timeline-node {
+                left: -42px;
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+            .step-flow-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 16px;
+            }
         }
 
         .kompetensi-pill {
@@ -141,40 +500,276 @@
             border-radius: 9999px;
         }
 
+        /* ================= KARTU MENYATU 3 PILAR (GAYA 16PERSONALITIES) ================= */
         .framework-flow-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
-        .framework-box {
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 18px 20px;
-        }
-
-        .bio-dim-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            margin-top: 12px;
-        }
-
-        .bio-dim-card {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0;
             background-color: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 14px 16px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.07);
+            margin-bottom: 22px;
+        }
+
+        .framework-col {
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+            border-right: 1px solid #eef2f6;
+            border-top: 4px solid #2563eb;
+            transition: background-color 0.25s ease;
+        }
+
+        .framework-col:last-child {
+            border-right: none;
+        }
+
+        .framework-col-green {
+            border-top-color: #059669;
+        }
+        .framework-col-blue {
+            border-top-color: #2563eb;
+        }
+        .framework-col-purple {
+            border-top-color: #7c3aed;
+        }
+
+        /* Bagian Atas Berwarna Pastel + Potongan Sudut Halus (Chevron) */
+        .framework-col-head {
+            position: relative;
+            padding: 24px 22px 30px 22px;
+            text-align: center;
+        }
+
+        .framework-col-green .framework-col-head {
+            background-color: #ecfdf5;
+        }
+        .framework-col-blue .framework-col-head {
+            background-color: #eff6ff;
+        }
+        .framework-col-purple .framework-col-head {
+            background-color: #f5f3ff;
+        }
+
+        .framework-col-chevron {
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 100%;
+            height: 16px;
+            display: block;
+            pointer-events: none;
+        }
+
+        .framework-step-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            margin-bottom: 6px;
+        }
+
+        .framework-col-title {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.35;
+            margin: 0;
+        }
+
+        /* Bagian Bawah Putih Bersih & Teks Rata Tengah */
+        .framework-col-body {
+            flex: 1;
+            padding: 16px 24px 26px 24px;
+            text-align: center;
+            background-color: #ffffff;
+        }
+
+        .framework-col-desc {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.7;
+            margin: 0;
         }
 
         @media (max-width: 960px) {
             .framework-flow-grid {
                 grid-template-columns: 1fr;
             }
+            .framework-col {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .framework-col:last-child {
+                border-bottom: none;
+            }
             .bio-dim-grid {
                 grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        /* ================= 4 DIMENSI GAYA 16PERSONALITIES ================= */
+        .bio-16p-wrapper {
+            position: relative;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .bio-16p-header {
+            padding: 22px 24px 12px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 2px;
+            background-color: #ffffff;
+        }
+
+        .bio-16p-stage {
+            position: relative;
+            padding: 94px 24px 30px 24px;
+        }
+
+        /* Latar Belakang Geometris Pastel Atas ala 16Personalities */
+        .bio-16p-backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 290px; /* Ubah angka ini agar batas warna pastel pas di bawah bayangan ikon */
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bio-16p-watermark {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(6rem, 5.2vw, 4rem);
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.92);
+            white-space: nowrap;
+            user-select: none;
+            z-index: 1;
+        }
+
+        .bio-dim-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .bio-dim-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 8px 6px;
+            border-radius: 16px;
+            cursor: pointer;
+        }
+
+
+        /* Wadah Ikon & Bayangan Bawah */
+        .bio-dim-icon-wrap {
+            position: relative;
+            width: 195px;
+            height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .bio-dim-icon-img {
+            width: 185px;
+            height: 185x;
+            object-fit: contain;
+            filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.14));
+        }
+
+        .bio-dim-shadow {
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 84px;
+            height: 12px;
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.14);
+            filter: blur(4px);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+
+        /* Blok Teks Rata Tengah */
+        .bio-dim-text {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .bio-dim-title {
+            font-size: 16px;
+            font-weight: 800;
+            margin: 0 0 3px 0;
+            line-height: 1.3;
+            transition: transform 0.35s ease;
+        }
+
+        .bio-dim-code {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: #1e293b;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .bio-dim-desc {
+            font-size: 12.5px;
+            color: #475569;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* Efek Hover Naik pada Ikon dan Tulisan */
+        .bio-dim-item:hover .bio-dim-icon-wrap {
+            transform: translateY(-10px) scale(1.06);
+        }
+
+        .bio-dim-item:hover .bio-dim-shadow {
+            transform: translateX(-50%) scale(0.78);
+            opacity: 0.45;
+        }
+
+        .bio-dim-item:hover .bio-dim-text {
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 960px) {
+            .framework-flow-grid {
+                grid-template-columns: 1fr;
+            }
+            .framework-col {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .framework-col:last-child {
+                border-bottom: none;
+            }
+            .bio-dim-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 24px 16px;
             }
         }
 
@@ -256,7 +851,7 @@
                 </p>
             </div>
 
-            {{-- Card 2: Bakat Dominan Terakhir (Bukan 'Selesai Refleksi') --}}
+            {{-- Card 2: Bakat Dominan Terakhir --}}
             <div class="dash-stat-card">
                 <div class="flex items-center justify-between mb-3">
                     <span style="font-size: 13px; font-weight: 600; color: #64748b;">Potensi Dominan Terakhir</span>
@@ -281,7 +876,7 @@
                 </p>
             </div>
 
-            {{-- Card 3: Refleksi Diri (Sinkron) --}}
+            {{-- Card 3: Refleksi Diri --}}
             <div class="dash-stat-card">
                 <div class="flex items-center justify-between mb-3">
                     <span style="font-size: 13px; font-weight: 600; color: #64748b;">Refleksi Diri</span>
@@ -318,346 +913,428 @@
             </div>
         </div>
 
-        {{-- ================= 3. PETUNJUK PENGISIAN (GAYA 16PERSONALITIES) ================= --}}
-        <div class="dash-card p-6 md:p-8 mb-6">
-            <div class="mb-6">
-                <h2 style="font-size: 1.2rem; font-weight: 800; color: #1e3a8a; margin: 0 0 4px 0;">
-                    Petunjuk Pengisian Kuesioner
-                </h2>
-                <p style="font-size: 13.5px; color: #64748b; margin: 0;">
-                    Perhatikan tiga hal sederhana berikut sebelum memulai asesmen agar hasil pemetaan bakatmu akurat.
-                </p>
-            </div>
+        {{-- ================= 3. PETUNJUK PENGISIAN (3D GLOSSY + KARAKTER MUSLIM SETENGAH BADAN) ================= --}}
+        <div class="mb-6" style="text-align: center;">
+            <h2 style="font-size: 25px; font-weight: 800; color: #1e3a8a; margin: 0 0 4px 0;">
+                Petunjuk Pengisian Kuesioner
+            </h2>
+            <p style="font-size: 13.5px; color: #64748b; margin: 0;">
+                Perhatikan tiga hal sederhana berikut sebelum memulai asesmen agar hasil pemetaan bakatmu akurat.
+            </p>
+        </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="tips-grid-3d">
                 {{-- Tips 1: Biru --}}
                 <div class="tips-card tips-card-blue">
-                    <div class="flex items-start justify-between gap-3 mb-3">
-                        <span style="display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; background-color: #dbeafe; color: #1d4ed8;">
+                    <div class="tip-gloss"></div>
+                    <div class="tip-char-glow"></div>
+
+                    <div class="tip-content-3d">
+                        <span class="tip-badge-3d" style="background-color: #dbeafe; color: #1d4ed8;">
                             TIPS 01
                         </span>
-                        {{-- Ilustrasi SVG Kuesioner --}}
-                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
-                            <rect x="12" y="8" width="34" height="44" rx="6" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/>
-                            <path d="M20 20L23 23L29 17" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <line x1="33" y1="20" x2="40" y2="20" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M20 30L23 33L29 27" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <line x1="33" y1="30" x2="40" y2="30" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
-                            <circle cx="44" cy="44" r="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
-                            <line x1="51" y1="51" x2="57" y2="57" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round"/>
-                        </svg>
+                        <h3 style="font-size: 15.5px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; line-height: 1.35;">
+                            Baca Pernyataan dengan Saksama
+                        </h3>
+                        <p style="font-size: 12.5px; color: #475569; line-height: 1.6; margin: 0;">
+                            Pahami setiap butir pernyataan kompetensi sebelum memilih jawaban agar menangkap konteks tiap aspek.
+                        </p>
                     </div>
-                    <h3 style="font-size: 16px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0;">
-                        Baca Pernyataan dengan Saksama
-                    </h3>
-                    <p style="font-size: 13px; color: #475569; line-height: 1.65; margin: 0;">
-                        Pahami setiap butir pernyataan kompetensi sebelum memilih jawaban. Pastikan kamu menangkap konteks kebiasaan atau minat yang ditanyakan pada tiap aspek.
-                    </p>
+
+                    <div class="tip-char-stage">
+                        <img
+                            src="{{ asset('img/1.png') }}"
+                            alt="Karakter Muslimah Membaca"
+                            class="tip-char-img"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 180'><defs><radialGradient id='h1' cx='45%' cy='30%' r='65%'><stop offset='0%' stop-color='#93C5FD'/><stop offset='100%' stop-color='#2563EB'/></radialGradient><radialGradient id='s1' cx='40%' cy='35%' r='60%'><stop offset='0%' stop-color='#FFF1E6'/><stop offset='100%' stop-color='#F5C4A7'/></radialGradient></defs><path d='M20 140 C24 92, 40 80, 60 80 C80 80, 96 92, 100 140 Z' fill='#DBEAFE'/><path d='M32 46 C32 16, 88 16, 88 46 C90 74, 88 96, 76 110 C64 120, 44 118, 32 104 C25 94, 30 66, 32 46 Z' fill='url(#h1)'/><ellipse cx='60' cy='50' rx='17' ry='20' fill='url(#s1)'/><circle cx='53' cy='48' r='2.3' fill='#1E293B'/><circle cx='67' cy='48' r='2.3' fill='#1E293B'/><path d='M54 58 Q60 63 66 58' stroke='#BE4B62' stroke-width='2.2' fill='none' stroke-linecap='round'/><rect x='34' y='88' width='52' height='36' rx='6' fill='#FFFFFF' stroke='#2563EB' stroke-width='2.5'/></svg>`);"
+                        >
+                    </div>
                 </div>
 
                 {{-- Tips 2: Hijau Emerald --}}
                 <div class="tips-card tips-card-green">
-                    <div class="flex items-start justify-between gap-3 mb-3">
-                        <span style="display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; background-color: #d1fae5; color: #047857;">
+                    <div class="tip-gloss"></div>
+                    <div class="tip-char-glow"></div>
+
+                    <div class="tip-content-3d">
+                        <span class="tip-badge-3d" style="background-color: #d1fae5; color: #047857;">
                             TIPS 02
                         </span>
-                        {{-- Ilustrasi SVG Kejujuran & Skala Keyakinan --}}
-                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
-                            <circle cx="32" cy="32" r="22" fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
-                            <polygon points="32,16 37,32 32,48 27,32" fill="#059669"/>
-                            <polygon points="32,16 37,32 32,32" fill="#34D399"/>
-                            <circle cx="32" cy="32" r="3.5" fill="#FFFFFF"/>
-                            <path d="M46 14L48 18L52 20L48 22L46 26L44 22L40 20L44 18L46 14Z" fill="#10B981"/>
-                        </svg>
+                        <h3 style="font-size: 15.5px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; line-height: 1.35;">
+                            Jawab Jujur Sesuai Kondisi Diri
+                        </h3>
+                        <p style="font-size: 12.5px; color: #475569; line-height: 1.6; margin: 0;">
+                            Pilih tingkat keyakinan yang mencerminkan dirimu saat ini untuk menjaga akurasi bobot <em>Certainty Factor</em>.
+                        </p>
                     </div>
-                    <h3 style="font-size: 16px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0;">
-                        Jawab Jujur Sesuai Kondisi Diri
-                    </h3>
-                    <p style="font-size: 13px; color: #475569; line-height: 1.65; margin: 0;">
-                        Pilih tingkat keyakinan yang paling mencerminkan dirimu saat ini, bukan jawaban yang dianggap paling ideal. Kejujuranmu menentukan akurasi bobot <em>Certainty Factor</em>.
-                    </p>
+
+                    <div class="tip-char-stage">
+                        <img
+                            src="{{ asset('img/2.png') }}"
+                            alt="Karakter Muslimah Jujur"
+                            class="tip-char-img"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 180'><defs><radialGradient id='h2' cx='45%' cy='30%' r='65%'><stop offset='0%' stop-color='#6EE7B7'/><stop offset='100%' stop-color='#059669'/></radialGradient><radialGradient id='s2' cx='40%' cy='35%' r='60%'><stop offset='0%' stop-color='#FFF1E6'/><stop offset='100%' stop-color='#F5C4A7'/></radialGradient></defs><path d='M20 140 C24 92, 40 80, 60 80 C80 80, 96 92, 100 140 Z' fill='#D1FAE5'/><path d='M32 46 C32 16, 88 16, 88 46 C90 74, 88 96, 76 110 C64 120, 44 118, 32 104 C25 94, 30 66, 32 46 Z' fill='url(#h2)'/><ellipse cx='60' cy='50' rx='17' ry='20' fill='url(#s2)'/><circle cx='53' cy='48' r='2.3' fill='#1E293B'/><circle cx='67' cy='48' r='2.3' fill='#1E293B'/><path d='M54 58 Q60 63 66 58' stroke='#BE4B62' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>`);"
+                        >
+                    </div>
                 </div>
 
                 {{-- Tips 3: Ungu Violet --}}
                 <div class="tips-card tips-card-purple">
-                    <div class="flex items-start justify-between gap-3 mb-3">
-                        <span style="display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; background-color: #ede9fe; color: #6d28d9;">
+                    <div class="tip-gloss"></div>
+                    <div class="tip-char-glow"></div>
+
+                    <div class="tip-content-3d">
+                        <span class="tip-badge-3d" style="background-color: #ede9fe; color: #6d28d9;">
                             TIPS 03
                         </span>
-                        {{-- Ilustrasi SVG Fokus & Roket Potensi --}}
-                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
-                            <path d="M38 12C45 13 51 19 52 26C47 34 39 40 31 43L21 33C24 25 30 17 38 12Z" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/>
-                            <circle cx="38" cy="26" r="4.5" fill="#7C3AED"/>
-                            <path d="M21 33L14 35L18 41L21 33Z" fill="#8B5CF6"/>
-                            <path d="M31 43L29 50L23 46L31 43Z" fill="#8B5CF6"/>
-                            <path d="M19 45C16 48 14 52 14 52C14 52 18 50 21 47" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round"/>
-                        </svg>
+                        <h3 style="font-size: 15.5px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; line-height: 1.35;">
+                            Selesaikan Secara Konsisten
+                        </h3>
+                        <p style="font-size: 12.5px; color: #475569; line-height: 1.6; margin: 0;">
+                            Isi kuesioner dengan tenang hingga tuntas, lalu lanjutkan ke refleksi diri untuk memaknai potensimu.
+                        </p>
                     </div>
-                    <h3 style="font-size: 16px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0;">
-                        Selesaikan Secara Konsisten
-                    </h3>
-                    <p style="font-size: 13px; color: #475569; line-height: 1.65; margin: 0;">
-                        Isi kuesioner dengan tenang hingga tuntas tanpa melewatkan butir soal, lalu lanjutkan ke tahap refleksi diri untuk memaknai potensi terbaikmu.
-                    </p>
+
+                    <div class="tip-char-stage">
+                        <img
+                            src="{{ asset('img/3.png') }}"
+                            alt="Karakter Muslimah Fokus"
+                            class="tip-char-img"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 180'><defs><radialGradient id='h3' cx='45%' cy='30%' r='65%'><stop offset='0%' stop-color='#C4B5FD'/><stop offset='100%' stop-color='#7C3AED'/></radialGradient><radialGradient id='s3' cx='40%' cy='35%' r='60%'><stop offset='0%' stop-color='#FFF1E6'/><stop offset='100%' stop-color='#F5C4A7'/></radialGradient></defs><path d='M20 140 C24 92, 40 80, 60 80 C80 80, 96 92, 100 140 Z' fill='#EDE9FE'/><path d='M32 46 C32 16, 88 16, 88 46 C90 74, 88 96, 76 110 C64 120, 44 118, 32 104 C25 94, 30 66, 32 46 Z' fill='url(#h3)'/><ellipse cx='60' cy='50' rx='17' ry='20' fill='url(#s3)'/><circle cx='53' cy='48' r='2.3' fill='#1E293B'/><circle cx='67' cy='48' r='2.3' fill='#1E293B'/><path d='M54 58 Q60 63 66 58' stroke='#BE4B62' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>`);"
+                        >
+                    </div>
                 </div>
             </div>
         </div>
 
-        {{-- ================= 4. PANDUAN URUTAN PENGISIAN (5 LANGKAH BERURUTAN) ================= --}}
+        
+        {{-- ================= 4. PANDUAN URUTAN PENGISIAN (PROGRESS TIMELINE) ================= --}}
         <div class="dash-card p-6 md:p-8 mb-6">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-6">
-                <div>
-                    <h2 style="font-size: 1.2rem; font-weight: 800; color: #1e3a8a; margin: 0 0 4px 0;">
+            <div class="timeline-section-header" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; width: 100%; margin-bottom: 24px;">
+                <div class="timeline-section-title-wrap" style="grid-column: 2; text-align: center;">
+                    <h2 style="font-size: 25px; font-weight: 800; color: #1e3a8a; margin: 0 0 4px 0;">
                         Urutan Pengisian Pemetaan Bakat (Mulai dari Mana?)
                     </h2>
                     <p style="font-size: 13.5px; color: #64748b; margin: 0;">
-                        Ikuti urutan 5 langkah berikut secara berurutan agar rekomendasi UKM dan catatan refleksimu tersusun lengkap.
+                        Klik kartu untuk menelusuri alur tahapan secara berurutan, atau klik tombol di kanan kartu untuk langsung mengisi.
                     </p>
                 </div>
-                <a href="{{ route('talent.history') }}" style="font-size: 12.5px; font-weight: 700; color: #2563eb; text-decoration: none; shrink-0;">
-                    <i class="fas fa-history mr-1"></i> Cek History Pengisian &rarr;
+
+                <a href="{{ route('talent.history') }}" class="history-link-btn" style="grid-column: 3; justify-self: end; margin-left: 0;">
+                    <i class="fas fa-history text-xs"></i>
+                    <span>Cek History Pengisian</span>
+                    <span aria-hidden="true">&rarr;</span>
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="timeline-list" id="talentTimeline">
+                <div class="timeline-track" aria-hidden="true">
+                    <div class="timeline-progress-fill" id="timelineProgressFill" style="height: 0px;"></div>
+                </div>
+
                 {{-- Langkah 1 --}}
-                <a href="{{ route('talent.search') }}" class="step-flow-card" style="border-color: #93c5fd; background-color: #f8fbff;">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span style="width: 30px; height: 30px; border-radius: 8px; background-color: #2563eb; color: #ffffff; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center;">
-                                1
-                            </span>
-                            <span style="font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 9999px; background-color: #dbeafe; color: #1d4ed8;">
-                                Mulai di Sini
-                            </span>
+                <div class="timeline-item is-active" data-step="0">
+                    <div class="timeline-node">1</div>
+                    <div class="step-flow-card">
+                        <div class="step-flow-info">
+                            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                <h3 style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 0;">
+                                    Penelusuran Bakat
+                                </h3>
+                                <span style="font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 9999px; background-color: #dbeafe; color: #1d4ed8;">
+                                    Mulai di Sini
+                                </span>
+                            </div>
+                            <p style="font-size: 12.5px; color: #475569; line-height: 1.55; margin: 0;">
+                                <strong>Tahap wajib pertama.</strong> Jawab kuesioner 15 kompetensi dasar untuk memetakan potensi awalmu.
+                            </p>
                         </div>
-                        <h3 style="font-size: 14.5px; font-weight: 800; color: #0f172a; margin: 0 0 6px 0;">
-                            Penelusuran Bakat
-                        </h3>
-                        <p style="font-size: 12px; color: #475569; line-height: 1.55; margin: 0 0 12px 0;">
-                            <strong>Tahap wajib pertama.</strong> Jawab kuesioner 15 kompetensi dasar untuk memetakan potensi awalmu.
-                        </p>
+                        <a href="{{ route('talent.search') }}" class="step-flow-action" style="background-color: #eff6ff; color: #2563eb;">
+                            <span>Isi Sekarang</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
                     </div>
-                    <span style="font-size: 12px; font-weight: 700; color: #2563eb;">
-                        Isi Sekarang &rarr;
-                    </span>
-                </a>
+                </div>
 
                 {{-- Langkah 2 --}}
-                <a href="{{ route('talent.development') }}" class="step-flow-card">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span style="width: 30px; height: 30px; border-radius: 8px; background-color: #e0e7ff; color: #3730a3; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center;">
-                                2
-                            </span>
-                            <span style="font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 9999px; background-color: #f1f5f9; color: #475569;">
-                                Lanjutan
-                            </span>
+                <div class="timeline-item" data-step="1">
+                    <div class="timeline-node">2</div>
+                    <div class="step-flow-card">
+                        <div class="step-flow-info">
+                            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                <h3 style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 0;">
+                                    Pengembangan Bakat
+                                </h3>
+                                <span style="font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 9999px; background-color: #f1f5f9; color: #475569;">
+                                    Lanjutan
+                                </span>
+                            </div>
+                            <p style="font-size: 12.5px; color: #475569; line-height: 1.55; margin: 0;">
+                                Lengkapi evaluasi kecerdasan majemuk untuk memperdalam arah minat dan pengembangan diri.
+                            </p>
                         </div>
-                        <h3 style="font-size: 14.5px; font-weight: 800; color: #0f172a; margin: 0 0 6px 0;">
-                            Pengembangan Bakat
-                        </h3>
-                        <p style="font-size: 12px; color: #475569; line-height: 1.55; margin: 0 0 12px 0;">
-                            Lengkapi evaluasi kecerdasan majemuk untuk memperdalam arah minat dan pengembangan diri.
-                        </p>
+                        <a href="{{ route('talent.development') }}" class="step-flow-action" style="background-color: #eef2ff; color: #3730a3;">
+                            <span>Buka Tahap 2</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
                     </div>
-                    <span style="font-size: 12px; font-weight: 700; color: #34538c;">
-                        Buka Tahap 2 &rarr;
-                    </span>
-                </a>
+                </div>
 
                 {{-- Langkah 3 --}}
-                <a href="{{ route('talent.portofolio') }}" class="step-flow-card">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span style="width: 30px; height: 30px; border-radius: 8px; background-color: #e0e7ff; color: #3730a3; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center;">
-                                3
-                            </span>
-                            <span style="font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 9999px; background-color: #f1f5f9; color: #475569;">
-                                Pendukung
-                            </span>
+                <div class="timeline-item" data-step="2">
+                    <div class="timeline-node">3</div>
+                    <div class="step-flow-card">
+                        <div class="step-flow-info">
+                            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                <h3 style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 0;">
+                                    Portofolio
+                                </h3>
+                                <span style="font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 9999px; background-color: #f1f5f9; color: #475569;">
+                                    Pendukung
+                                </span>
+                            </div>
+                            <p style="font-size: 12.5px; color: #475569; line-height: 1.55; margin: 0;">
+                                Catat atau unggah pengalaman organisasi, lomba, maupun prestasi sebagai data pendukung.
+                            </p>
                         </div>
-                        <h3 style="font-size: 14.5px; font-weight: 800; color: #0f172a; margin: 0 0 6px 0;">
-                            Portofolio
-                        </h3>
-                        <p style="font-size: 12px; color: #475569; line-height: 1.55; margin: 0 0 12px 0;">
-                            Catat atau unggah pengalaman organisasi, lomba, maupun prestasi sebagai data pendukung.
-                        </p>
+                        <a href="{{ route('talent.portofolio') }}" class="step-flow-action" style="background-color: #eef2ff; color: #3730a3;">
+                            <span>Buka Tahap 3</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
                     </div>
-                    <span style="font-size: 12px; font-weight: 700; color: #34538c;">
-                        Buka Tahap 3 &rarr;
-                    </span>
-                </a>
+                </div>
 
                 {{-- Langkah 4 --}}
-                <a href="{{ route('talent.hasil') }}" class="step-flow-card">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span style="width: 30px; height: 30px; border-radius: 8px; background-color: #d1fae5; color: #065f46; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center;">
-                                4
-                            </span>
-                            <span style="font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 9999px; background-color: #ecfdf5; color: #047857;">
-                                Analisis CF
-                            </span>
+                <div class="timeline-item" data-step="3">
+                    <div class="timeline-node">4</div>
+                    <div class="step-flow-card">
+                        <div class="step-flow-info">
+                            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                <h3 style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 0;">
+                                    Hasil Rekomendasi
+                                </h3>
+                                <span style="font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 9999px; background-color: #ecfdf5; color: #047857;">
+                                    Analisis CF
+                                </span>
+                            </div>
+                            <p style="font-size: 12.5px; color: #475569; line-height: 1.55; margin: 0;">
+                                Cek grafik <em>Radar Chart</em>, 3 potensi tertinggi, dan daftar UKM dengan persentase kecocokan tertinggi.
+                            </p>
                         </div>
-                        <h3 style="font-size: 14.5px; font-weight: 800; color: #0f172a; margin: 0 0 6px 0;">
-                            Hasil Rekomendasi
-                        </h3>
-                        <p style="font-size: 12px; color: #475569; line-height: 1.55; margin: 0 0 12px 0;">
-                            Cek grafik <em>Radar Chart</em>, 3 potensi tertinggi, dan daftar UKM dengan persentase kecocokan tertinggi.
-                        </p>
+                        <a href="{{ route('talent.hasil') }}" class="step-flow-action" style="background-color: #ecfdf5; color: #059669;">
+                            <span>Lihat Hasil</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
                     </div>
-                    <span style="font-size: 12px; font-weight: 700; color: #059669;">
-                        Lihat Hasil &rarr;
-                    </span>
-                </a>
+                </div>
 
                 {{-- Langkah 5 --}}
-                <a href="{{ route('talent.refleksi') }}" class="step-flow-card">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span style="width: 30px; height: 30px; border-radius: 8px; background-color: #fef3c7; color: #92400e; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center;">
-                                5
-                            </span>
-                            <span style="font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 9999px; background-color: #fffbeb; color: #b45309;">
-                                Penutup
-                            </span>
+                <div class="timeline-item" data-step="4">
+                    <div class="timeline-node">5</div>
+                    <div class="step-flow-card">
+                        <div class="step-flow-info">
+                            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                <h3 style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 0;">
+                                    Refleksi Diri
+                                </h3>
+                                <span style="font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 9999px; background-color: #fffbeb; color: #b45309;">
+                                    Penutup
+                                </span>
+                            </div>
+                            <p style="font-size: 12.5px; color: #475569; line-height: 1.55; margin: 0;">
+                                Jawab 10 pertanyaan refleksi pemaknaan bakat setelah memahami hasil rekomendasimu.
+                            </p>
                         </div>
-                        <h3 style="font-size: 14.5px; font-weight: 800; color: #0f172a; margin: 0 0 6px 0;">
-                            Refleksi Diri
-                        </h3>
-                        <p style="font-size: 12px; color: #475569; line-height: 1.55; margin: 0 0 12px 0;">
-                            Jawab 10 pertanyaan refleksi pemaknaan bakat setelah memahami hasil rekomendasimu.
-                        </p>
+                        <a href="{{ route('talent.refleksi') }}" class="step-flow-action" style="background-color: #fffbeb; color: #d97706;">
+                            <span>Isi Refleksi</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
                     </div>
-                    <span style="font-size: 12px; font-weight: 700; color: #d97706;">
-                        Isi Refleksi &rarr;
-                    </span>
-                </a>
+                </div>
             </div>
         </div>
 
-        {{-- ================= 5. MENGENAL SISTEM PAKAR & 15 KOMPETENSI DASAR ================= --}}
         {{-- ================= 5. KERANGKA ILMIAH, BIOPSIKOSOSIAL-SPIRITUAL & 15 KOMPETENSI ================= --}}
         <div class="dash-card p-6 md:p-8">
 
             {{-- Header Section 5 --}}
-            <div style="margin-bottom: 22px;">
-                <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 9999px; font-size: 11.5px; font-weight: 800; background-color: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; margin-bottom: 8px;">
+            <div style="text-align: center; margin-bottom: 24px;">
+                {{-- <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 9999px; font-size: 11.5px; font-weight: 800; background-color: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; margin-bottom: 10px;">
                     <i class="fas fa-layer-group"></i> Kerangka Ilmiah Sistem Pakar
-                </span>
-                <h2 style="font-size: 1.25rem; font-weight: 800; color: #1e3a8a; margin: 0 0 6px 0;">
+                </span> --}}
+                <h2 style="font-size: 25px; font-weight: 800; color: #1e3a8a; margin: 0 0 8px 0;">
                     Integrasi Biopsikososial-Spiritual, Certainty Factor &amp; 15 Kompetensi UNIDA Gontor
                 </h2>
-                <p style="font-size: 13.5px; color: #64748b; line-height: 1.65; margin: 0;">
+                <p style="font-size: 13.5px; color: #64748b; line-height: 1.65; max-width: 760px; margin: 0 auto;">
                     Pemetaan bakat dirancang secara holistik dengan memadukan kondisi internal mahasiswa, perhitungan kepastian pakar, serta standar kecakapan masa depan yang selaras dengan nilai kepesantrenan.
                 </p>
             </div>
 
-            {{-- Lapisan 1: Alur Logika 3 Pilar Sistem --}}
+            {{-- Lapisan 1: Alur Logika 3 Pilar Sistem (Kartu Menyatu Gaya 16Personalities) --}}
             <div class="framework-flow-grid">
                 {{-- Pilar 1: Fondasi Input --}}
-                <div class="framework-box" style="border-top: 3px solid #059669; background: linear-gradient(180deg, #ecfdf5 0%, #f8fafc 45%);">
-                    <span style="display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #047857; margin-bottom: 6px;">
-                        1. Input &amp; Filter (Fondasi)
-                    </span>
-                    <h3 style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0;">
-                        Diagnosis Biopsikososial-Spiritual
-                    </h3>
-                    <p style="font-size: 12.5px; color: #475569; line-height: 1.65; margin: 0;">
-                        Berperan sebagai <strong>parameter diagnosis manusia secara utuh</strong> untuk membedah potensi alami (fitrah), kesiapan fisik, mental, interaksi sosial, serta nilai moral mahasiswa dari dalam diri.
-                    </p>
+                <div class="framework-col framework-col-green">
+                    <div class="framework-col-head">
+                        <span class="framework-step-label" style="color: #047857;">
+                            1. Input &amp; Filter (Fondasi)
+                        </span>
+                        <h3 class="framework-col-title">
+                            Diagnosis Biopsikososial-Spiritual
+                        </h3>
+                        <svg class="framework-col-chevron" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
+                            <polygon points="0,4 50,16 100,4 100,16 0,16" fill="#ffffff" />
+                        </svg>
+                    </div>
+                    <div class="framework-col-body">
+                        <p class="framework-col-desc">
+                            Berperan sebagai <strong>parameter diagnosis manusia secara utuh</strong> untuk membedah potensi alami (fitrah), kesiapan fisik, mental, interaksi sosial, serta nilai moral mahasiswa dari dalam diri.
+                        </p>
+                    </div>
                 </div>
 
                 {{-- Pilar 2: Mesin Penghitung --}}
-                <div class="framework-box" style="border-top: 3px solid #2563eb; background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 45%);">
-                    <span style="display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #1d4ed8; margin-bottom: 6px;">
-                        2. Mesin Penghitung (Proses)
-                    </span>
-                    <h3 style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0;">
-                        Metode Certainty Factor (CF)
-                    </h3>
-                    <p style="font-size: 12.5px; color: #475569; line-height: 1.65; margin: 0;">
-                        Menggabungkan tingkat keyakinan jawabanmu pada setiap pernyataan dengan bobot standar pakar untuk menghasilkan <strong>persentase kecocokan</strong> yang terukur dan objektif.
-                    </p>
+                <div class="framework-col framework-col-blue">
+                    <div class="framework-col-head">
+                        <span class="framework-step-label" style="color: #1d4ed8;">
+                            2. Mesin Penghitung (Proses)
+                        </span>
+                        <h3 class="framework-col-title">
+                            Metode Certainty Factor (CF)
+                        </h3>
+                        <svg class="framework-col-chevron" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
+                            <polygon points="0,4 50,16 100,4 100,16 0,16" fill="#ffffff" />
+                        </svg>
+                    </div>
+                    <div class="framework-col-body">
+                        <p class="framework-col-desc">
+                            Menggabungkan tingkat keyakinan jawabanmu pada setiap pernyataan dengan bobot standar pakar untuk menghasilkan <strong>persentase kecocokan</strong> yang terukur dan objektif.
+                        </p>
+                    </div>
                 </div>
 
                 {{-- Pilar 3: Output & Eksekusi --}}
-                <div class="framework-box" style="border-top: 3px solid #7c3aed; background: linear-gradient(180deg, #f5f3ff 0%, #f8fafc 45%);">
-                    <span style="display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #6d28d9; margin-bottom: 6px;">
-                        3. Target &amp; Wadah Eksekusi
-                    </span>
-                    <h3 style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0;">
-                        15 Kompetensi &amp; Rekomendasi UKM
-                    </h3>
-                    <p style="font-size: 12.5px; color: #475569; line-height: 1.65; margin: 0;">
-                        Menerjemahkan kecakapan abstrak pada <strong>15 kompetensi target</strong> ke dalam rekomendasi <strong>UKM konkret</strong> di UNIDA Gontor sebagai sarana latihan dan pengembangan diri nyata.
-                    </p>
+                <div class="framework-col framework-col-purple">
+                    <div class="framework-col-head">
+                        <span class="framework-step-label" style="color: #6d28d9;">
+                            3. Target &amp; Wadah Eksekusi
+                        </span>
+                        <h3 class="framework-col-title">
+                            15 Kompetensi &amp; Rekomendasi UKM
+                        </h3>
+                        <svg class="framework-col-chevron" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
+                            <polygon points="0,4 50,16 100,4 100,16 0,16" fill="#ffffff" />
+                        </svg>
+                    </div>
+                    <div class="framework-col-body">
+                        <p class="framework-col-desc">
+                            Menerjemahkan kecakapan abstrak pada <strong>15 kompetensi target</strong> ke dalam rekomendasi <strong>UKM konkret</strong> di UNIDA Gontor sebagai sarana latihan dan pengembangan diri nyata.
+                        </p>
+                    </div>
                 </div>
             </div>
-
-            {{-- Lapisan 2: 4 Dimensi Biopsikososial-Spiritual --}}
-            <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 20px; margin-bottom: 22px;">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                    <h3 style="font-size: 14.5px; font-weight: 800; color: #1e3a8a; margin: 0;">
+            
+            {{-- Lapisan 2: 4 Dimensi Biopsikososial-Spiritual (Gaya 16Personalities) --}}
+            <div class="bio-16p-wrapper">
+                {{-- Header Bar --}}
+                <div class="bio-16p-header">
+                    <h3 style="font-size: 25px; font-weight: 800; color: #1e3a8a; margin: 0;">
                         Empat Dimensi Parameter Biopsikososial-Spiritual
                     </h3>
-                    <span style="font-size: 12px; color: #64748b;">
+                    {{-- <span style="font-size: 12px; color: #64748b;">
                         Menjawab: <em>"Mahasiswa ini siap dan selaras di bidang apa?"</em>
-                    </span>
+                    </span> --}}
                 </div>
 
-                <div class="bio-dim-grid">
-                    {{-- Dimensi Biologis --}}
-                    <div class="bio-dim-card">
-                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-                            <span style="width: 26px; height: 26px; border-radius: 8px; background-color: #fee2e2; color: #dc2626; display: inline-flex; align-items: center; justify-content: center; font-size: 12px;">
-                                <i class="fas fa-heartbeat"></i>
-                            </span>
-                            <strong style="font-size: 13px; color: #0f172a;">Dimensi Biologis</strong>
-                        </div>
-                        <p style="font-size: 12px; color: #475569; line-height: 1.6; margin: 0;">
-                            Mengukur kesiapan fisik, stamina, dan ketahanan tubuh—krusial untuk UKM dengan aktivitas fisik intensif seperti olahraga dan bela diri.
-                        </p>
+                {{-- Area Utama 4 Dimensi --}}
+                <div class="bio-16p-stage">
+                    {{-- Latar Belakang Geometris Pastel & Watermark Samar --}}
+                    <div class="bio-16p-backdrop" aria-hidden="true">
+                        <svg width="100%" height="100%" viewBox="0 0 1200 148" preserveAspectRatio="none">
+                            <polygon points="0,0 260,18 520,4 940,20 1200,2 1200,148 0,148" fill="#e9eef9" />
+                        </svg>
+                        <div class="bio-16p-watermark">HOLISTIK</div>
                     </div>
 
-                    {{-- Dimensi Psikologis --}}
-                    <div class="bio-dim-card">
-                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-                            <span style="width: 26px; height: 26px; border-radius: 8px; background-color: #dbeafe; color: #2563eb; display: inline-flex; align-items: center; justify-content: center; font-size: 12px;">
-                                <i class="fas fa-brain"></i>
-                            </span>
-                            <strong style="font-size: 13px; color: #0f172a;">Dimensi Psikologis</strong>
+                    <div class="bio-dim-grid">
+                        {{-- 1. Dimensi Biologis --}}
+                        <div class="bio-dim-item">
+                            <div class="bio-dim-icon-wrap">
+                                <img
+                                    src="{{ asset('img/bioo.png') }}"
+                                    alt="Ikon Dimensi Biologis"
+                                    class="bio-dim-icon-img"
+                                    onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><circle cx='48' cy='48' r='36' fill='#FEE2E2'/><path d='M48 70C48 70 24 54.5 24 37.5C24 29.5 30.2 23.5 37.8 23.5C42.3 23.5 46.2 25.7 48 29.1C49.8 25.7 53.7 23.5 58.2 23.5C65.8 23.5 72 29.5 72 37.5C72 54.5 48 70 48 70Z' fill='#EF4444'/><path d='M32 45H41L44.5 37L49.5 53L53 45H64' stroke='#FFFFFF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>`);"
+                                >
+                                <span class="bio-dim-shadow"></span>
+                            </div>
+                            <div class="bio-dim-text">
+                                <h4 class="bio-dim-title" style="color: #dc2626;">Dimensi Biologis</h4>
+                                {{-- <span class="bio-dim-code">FISIK &bull; STAMINA</span> --}}
+                                <p class="bio-dim-desc">
+                                    Mengukur kesiapan fisik, stamina, dan ketahanan tubuh—krusial untuk UKM dengan aktivitas fisik intensif seperti olahraga dan bela diri.
+                                </p>
+                            </div>
                         </div>
-                        <p style="font-size: 12px; color: #475569; line-height: 1.6; margin: 0;">
-                            Menganalisis kecenderungan minat, pola pikir, kestabilan emosi, serta gaya belajar agar selaras dengan karakter mental mahasiswa.
-                        </p>
-                    </div>
 
-                    {{-- Dimensi Sosial --}}
-                    <div class="bio-dim-card">
-                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-                            <span style="width: 26px; height: 26px; border-radius: 8px; background-color: #fef3c7; color: #d97706; display: inline-flex; align-items: center; justify-content: center; font-size: 12px;">
-                                <i class="fas fa-people-arrows"></i>
-                            </span>
-                            <strong style="font-size: 13px; color: #0f172a;">Dimensi Sosial</strong>
+                        {{-- 2. Dimensi Psikologis --}}
+                        <div class="bio-dim-item">
+                            <div class="bio-dim-icon-wrap">
+                                <img
+                                    src="{{ asset('img/psiko.png') }}"
+                                    alt="Ikon Dimensi Psikologis"
+                                    class="bio-dim-icon-img"
+                                    onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><circle cx='48' cy='48' r='36' fill='#DBEAFE'/><path d='M48 25C37.5 25 29 33.2 29 43.3C29 49.8 32.5 55.5 37.8 58.8V66C37.8 68.2 39.6 70 41.8 70H54.2C56.4 70 58.2 68.2 58.2 66V58.8C63.5 55.5 67 49.8 67 43.3C67 33.2 58.5 25 48 25Z' fill='#2563EB'/><path d='M41 74H55' stroke='#1D4ED8' stroke-width='3.5' stroke-linecap='round'/><path d='M48 34V47M42 41H54' stroke='#FFFFFF' stroke-width='3.2' stroke-linecap='round'/></svg>`);"
+                                >
+                                <span class="bio-dim-shadow"></span>
+                            </div>
+                            <div class="bio-dim-text">
+                                <h4 class="bio-dim-title" style="color: #d97706;">Dimensi Psikologis</h4>
+                                {{-- <span class="bio-dim-code">MINAT &bull; KOGNITIF</span> --}}
+                                <p class="bio-dim-desc">
+                                    Menganalisis kecenderungan minat, pola pikir, kestabilan emosi, serta gaya belajar agar selaras dengan karakter mental mahasiswa.
+                                </p>
+                            </div>
                         </div>
-                        <p style="font-size: 12px; color: #475569; line-height: 1.6; margin: 0;">
-                            Mengevaluasi kemampuan berinteraksi, kerja sama tim (<em>teamwork</em>), jiwa kepemimpinan, dan adaptasi dalam berorganisasi maupun pengabdian.
-                        </p>
-                    </div>
 
-                    {{-- Dimensi Spiritual --}}
-                    <div class="bio-dim-card">
-                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-                            <span style="width: 26px; height: 26px; border-radius: 8px; background-color: #d1fae5; color: #059669; display: inline-flex; align-items: center; justify-content: center; font-size: 12px;">
-                                <i class="fas fa-mosque"></i>
-                            </span>
-                            <strong style="font-size: 13px; color: #0f172a;">Dimensi Spiritual</strong>
+                        {{-- 3. Dimensi Sosial --}}
+                        <div class="bio-dim-item">
+                            <div class="bio-dim-icon-wrap">
+                                <img
+                                    src="{{ asset('img/sos.png') }}"
+                                    alt="Ikon Dimensi Sosial"
+                                    class="bio-dim-icon-img"
+                                    onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><circle cx='48' cy='48' r='36' fill='#FEF3C7'/><circle cx='37' cy='38' r='8' fill='#D97706'/><circle cx='59' cy='38' r='8' fill='#F59E0B'/><path d='M23 64C23 55.5 29.2 50 37 50C44.8 50 51 55.5 51 64' fill='#D97706'/><path d='M45 64C45 55.5 51.2 50 59 50C66.8 50 73 55.5 73 64' fill='#F59E0B'/></svg>`);"
+                                >
+                                <span class="bio-dim-shadow"></span>
+                            </div>
+                            <div class="bio-dim-text">
+                                <h4 class="bio-dim-title" style="color: #2563eb;">Dimensi Sosial</h4>
+                                {{-- <span class="bio-dim-code">INTERAKSI &bull; TIM</span> --}}
+                                <p class="bio-dim-desc">
+                                    Mengevaluasi kemampuan berinteraksi, kerja sama tim (<em>teamwork</em>), jiwa kepemimpinan, dan adaptasi dalam berorganisasi maupun pengabdian.
+                                </p>
+                            </div>
                         </div>
-                        <p style="font-size: 12px; color: #475569; line-height: 1.6; margin: 0;">
-                            Menyelaraskan potensi bawaan (fitrah) dengan nilai moral serta etika kepesantrenan UNIDA Gontor agar prestasi tetap berlandaskan spiritualitas.
-                        </p>
+
+                        {{-- 4. Dimensi Spiritual --}}
+                        <div class="bio-dim-item">
+                            <div class="bio-dim-icon-wrap">
+                                <img
+                                    src="{{ asset('img/spi.png') }}"
+                                    alt="Ikon Dimensi Spiritual"
+                                    class="bio-dim-icon-img"
+                                    onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><circle cx='48' cy='48' r='36' fill='#D1FAE5'/><path d='M48 23C43 29 33 35 33 45H63C63 35 53 29 48 23Z' fill='#059669'/><rect x='31' y='47' width='34' height='22' rx='3' fill='#10B981'/><path d='M44 69V58C44 55.8 45.8 54 48 54C50.2 54 52 55.8 52 58V69H44Z' fill='#FFFFFF'/><circle cx='48' cy='19' r='2.5' fill='#059669'/></svg>`);"
+                                >
+                                <span class="bio-dim-shadow"></span>
+                            </div>
+                            <div class="bio-dim-text">
+                                <h4 class="bio-dim-title" style="color: #059669;">Dimensi Spiritual</h4>
+                                {{-- <span class="bio-dim-code">FITRAH &bull; MORAL</span> --}}
+                                <p class="bio-dim-desc">
+                                    Menyelaraskan potensi bawaan (fitrah) dengan nilai moral serta etika kepesantrenan UNIDA Gontor agar prestasi tetap berlandaskan spiritualitas.
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -725,4 +1402,81 @@
         </div>
 
     </div>
+
+    <script>
+        document.querySelectorAll('.tips-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const rotateX = ((y / rect.height) - 0.5) * -14;
+                const rotateY = ((x / rect.width) - 0.5) * 14;
+
+                card.style.setProperty('--gx', `${(x / rect.width) * 100}%`);
+                card.style.setProperty('--gy', `${(y / rect.height) * 100}%`);
+                card.style.transform = `translateY(-6px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+        // Progress Timeline: Hover Blur Sibling & Sequential Auto-Scroll
+        const timelineList = document.getElementById('talentTimeline');
+        const timelineFill = document.getElementById('timelineProgressFill');
+
+        if (timelineList) {
+            const items = Array.from(timelineList.querySelectorAll('.timeline-item'));
+
+            const setActiveStep = (activeIndex) => {
+                items.forEach((item, idx) => {
+                    item.classList.toggle('is-completed', idx < activeIndex);
+                    item.classList.toggle('is-active', idx === activeIndex);
+                });
+
+                if (timelineFill && items.length > 1) {
+                    const percent = (activeIndex / (items.length - 1)) * 100;
+                    timelineFill.style.height = `${percent}%`;
+                }
+            };
+
+            items.forEach((item, index) => {
+                // Efek fokus hover: kartu yang disorot tajam, yang lain blur
+                item.addEventListener('mouseenter', () => {
+                    timelineList.classList.add('has-hovered');
+                    item.classList.add('is-hovered');
+                });
+
+                item.addEventListener('mouseleave', () => {
+                    item.classList.remove('is-hovered');
+                    if (!timelineList.querySelector('.timeline-item.is-hovered')) {
+                        timelineList.classList.remove('has-hovered');
+                    }
+                });
+
+                // Klik pada area kartu -> aktifkan langkah berikutnya + auto-scroll mulus berurutan
+                item.addEventListener('click', (e) => {
+                    // Jika tombol link aksi di kanan diklik, biarkan langsung membuka halamannya
+                    if (e.target.closest('a.step-flow-action')) return;
+
+                    const nextIndex = index + 1;
+                    if (nextIndex < items.length) {
+                        setActiveStep(nextIndex);
+                        items[nextIndex].scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    } else {
+                        // Jika sudah di langkah terakhir (5), tandai selesai & kembali fokus ke langkah 1
+                        setActiveStep(0);
+                        items[0].scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }
+                });
+            });
+        }
+    </script>
 </x-layouts.app>
